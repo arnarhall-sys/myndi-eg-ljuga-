@@ -97,7 +97,7 @@ details summary{cursor:pointer;padding:6px 0}ul{padding-left:20px;margin:6px 0}
 const app=document.getElementById('app'),chip=document.getElementById('chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k){try{return JSON.parse(localStorage.getItem('mel_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('mel_'+k,JSON.stringify(v))}catch(e){}}};
-const TEAMS=['A','B'],SECS={60:'1 mín',90:'1,5 mín',120:'2 mín',150:'2,5 mín',180:'3 mín',240:'4 mín'},PFX='myndiegljuga-v1-';
+const MAXF=8,TEAMS=['A','B'],SECS={60:'1 mín',90:'1,5 mín',120:'2 mín',150:'2,5 mín',180:'3 mín',240:'4 mín'},PFX='myndiegljuga-v1-';
 const copy=o=>JSON.parse(JSON.stringify(o));
 const LIES=['Ég var einu sinni aukaleikari í erlendri bíómynd sem var tekin upp á Íslandi.','Ég hef verið bitinn af lunda.','Ég var rekinn úr skólakórnum fyrir að syngja of hátt.','Ég kann að prjóna með fótunum.','Ég sofnaði einu sinni í mátunarklefa og vaknaði eftir lokun.','Ég borðaði einu sinni 40 pönnukökur í einni setu.','Ég hitti frægan tónlistarmann í lyftu og hann hrósaði skónum mínum.','Ég átti einu sinni hænu sem hét Vigdís.','Ég hef aldrei á ævinni smakkað kók.','Ég vann eitt sumar sem jólasveinn í Ástralíu.','Ég get farið með stafrófið aftur á bak á fimm sekúndum.','Ég festist einu sinni í skíðalyftu í tvo klukkutíma.','Ég tapaði spurningakeppni á síðustu spurningunni og hef ekki jafnað mig.','Ég hef keyrt hringveginn á traktor.','Ég lék einu sinni í auglýsingu fyrir skyr.','Ég á lykil að lítilli kirkju úti á landi.','Ég datt í Tjörnina í Reykjavík í janúar.','Ég safnaði hárinu mínu í tíu ár og gaf það.','Ég sofnaði á tónleikum í Hörpu og hraut.','Ég fékk einu sinni svarbréf frá Hvíta húsinu.','Ég kenndi hundinum mínum að opna ísskápinn.','Ég lærði að dansa tangó til að heilla tengdafjölskylduna.','Ég hef unnið í happdrætti tvisvar sama árið.','Ég var einu sinni fastur í lyftu með heilli lúðrasveit.','Ég hef synt yfir Hvalfjörð.','Ég á sérsmíðaðan búning sem ég hef aldrei notað.','Ég hef borðað hákarl í morgunmat á hverjum þorradegi í tíu ár.','Ég tók óvart rangan bát og endaði í Vestmannaeyjum.'];
 let uid=LS.get('uid');if(!uid){uid='u'+Math.random().toString(36).slice(2,10);LS.set('uid',uid)}
@@ -118,12 +118,13 @@ let bt=null;
 function saveG(){render();if(view!=='host')return;LS.set(local?'local':'hostgame',{code,G,P,V});if(!local){clearTimeout(bt);bt=setTimeout(broadcast,60)}}
 function viewFor(id){const g=copy(G);delete g.lies;delete g.used;if(g.turn&&g.turn.phase!=='reveal'&&g.turn.reader!==id)g.turn.truth=null;return g}
 function broadcast(){const names={};Object.keys(P).forEach(id=>names[id]={name:P[id].name,on:online(id)});
-  conns.forEach(e=>{if(!e.cn.open)return;try{e.cn.send({t:'state',G:viewFor(e.uid),P:names,mine:e.role==='player'&&P[e.uid]?P[e.uid].facts:null,vote:V[e.uid]||null})}catch(x){}})}
+  conns.forEach(e=>{if(!e.cn.open)return;try{e.cn.send({t:'state',G:viewFor(e.uid),P:names,mine:e.role==='player'&&P[e.uid]?P[e.uid].facts:null,ready:!!(P[e.uid]&&P[e.uid].ready),vote:V[e.uid]||null})}catch(x){}})}
 function onHostMsg(cn,m){if(!m||typeof m!=='object')return;
   if(m.t==='hello'){const id=String(m.uid||'').slice(0,20);if(!id)return;conns=conns.filter(e=>e.cn!==cn);conns.push({cn,uid:id,role:m.role==='screen'?'screen':'player'});
     if(m.role!=='screen'){const n=String(m.name||'').trim().slice(0,24)||'Leikmaður';P[id]=P[id]||{uid:id,name:n,facts:[]};P[id].name=n}saveG();broadcast();return}
   const e=conns.find(x=>x.cn===cn);if(!e||e.role!=='player'||!P[e.uid])return;
   if(m.t==='facts'&&Array.isArray(m.facts)){P[e.uid].facts=m.facts.filter(f=>typeof f==='string').map(f=>f.trim().slice(0,220)).filter(Boolean).slice(0,12);saveG()}
+  if(m.t==='ready'){P[e.uid].ready=!!m.ready;saveG()}
   if(m.t==='vote'&&(m.guess==='satt'||m.guess==='lygi')){V[e.uid]={uid:e.uid,n:+m.n,guess:m.guess};saveG()}}
 function startHost(c){if(!window.Peer){err='Tengisafnið hlóðst ekki. Athugaðu nettenginguna og endurhlaðaðu.';render();return}
   code=c;view='host';local=false;net='Opna leikinn…';render();
@@ -149,7 +150,7 @@ function retry(){clearTimeout(rt);rt=setTimeout(()=>{if(view==='home'||!peer)ret
 function connect(){if(view==='home')return;try{conn&&conn.close()}catch(x){}
   const c=peer.connect(PFX+code,{reliable:true});conn=c;
   c.on('open',()=>{net='';c.send({t:'hello',uid,name:MY?MY.name:'',role:view});if(MY&&MY.facts)c.send({t:'facts',facts:MY.facts});LS.set('last',{code,role:view});render()});
-  c.on('data',m=>{if(!m||m.t!=='state')return;G=m.G;P=m.P||{};if(MY&&MY.facts===null)MY.facts=Array.isArray(m.mine)?m.mine:[];if(m.vote)myVote=m.vote;net='';render()});
+  c.on('data',m=>{if(!m||m.t!=='state')return;G=m.G;P=m.P||{};if(MY&&MY.facts===null){MY.facts=Array.isArray(m.mine)?m.mine:[];MY.ready=!!m.ready}if(m.vote)myVote=m.vote;net='';render()});
   c.on('close',()=>{if(conn!==c||view==='home')return;net='Samband rofnaði, tengist aftur…';render();retry()});c.on('error',()=>{})}
 function sendFacts(){render();if(conn&&conn.open)conn.send({t:'facts',facts:MY.facts})}
 function stopNet(){clearTimeout(rt);try{conn&&conn.close()}catch(x){}try{peer&&peer.destroy()}catch(x){}peer=null;conn=null;conns=[];net=''}
@@ -181,7 +182,7 @@ const netBar=()=>net?`<div class="net">${esc(net)}</div>`:'';
 function vHostLobby(){const ids=Object.keys(P);let cards=0;ids.forEach(id=>{if(G.teams[id])cards+=deck(id).length});
   const ok=members('A').length&&members('B').length&&cards;
   const rows=ids.map(id=>{const p=P[id],t=G.teams[id]||'',lies=(G.lies[id]||[]),eid=esc(id);
-   return `<div class="prow ${t}"><div class="phead">${local?'':`<span class="dot ${online(id)?'on':''}" title="${online(id)?'Tengdur':'Ekki tengdur'}"></span>`}<b>${esc(p.name)}</b><span class="mute sm">${(p.facts||[]).length} sannar · ${lies.length} lygar</span>
+   return `<div class="prow ${t}"><div class="phead">${local?'':`<span class="dot ${online(id)?'on':''}" title="${online(id)?'Tengdur':'Ekki tengdur'}"></span>`}<b>${esc(p.name)}</b><span class="mute sm">${(p.facts||[]).length} sannar · ${lies.length} lygar${!local&&p.ready?' · <b style="color:var(--grn)">✓ tilbúinn</b>':''}</span>
     <div class="seg">${TEAMS.map(T=>`<button class="${t===T?'on':''}" data-act="team" data-id="${eid}" data-t="${T}">${esc(G.names[T])}</button>`).join('')}<button class="${t&&G.captains[t]===id?'on cap':''}" data-act="cap" data-id="${eid}" ${t?'':'disabled'} aria-label="Gera að fyrirliða">★ Fyrirliði</button></div></div>
     ${local?`<label class="sm">Sannar sögur, ein á línu<textarea data-in="facts" data-id="${eid}" rows="3">${esc((p.facts||[]).join('\n'))}</textarea></label>`
      :`<details><summary class="sm">Sannar sögur sem ${esc(p.name)} skráði</summary><ul class="sm">${(p.facts||[]).map(f=>`<li>${esc(f)}</li>`).join('')||'<li class="mute">Engar enn</li>'}</ul></details>`}
@@ -210,12 +211,14 @@ function vEnded(){const a=G.scores.A,b=G.scores.B,w=a===b?'Jafntefli!':`${esc(G.
 
 function factsEditor(){return `<section class="panel"><h2>Sannar sögur um þig</h2><p class="mute">Skrifaðu 4–6 sannar en ótrúlegar staðreyndir í fyrstu persónu. Bara stjórnandinn sér þær. Hinir heyra þær fyrst þegar spjaldið kemur upp, og stundum færðu lygi sem þú þarft að verja.</p>
   <ul class="facts">${(MY.facts||[]).map((f,i)=>`<li><span>${esc(f)}</span><button class="ghost x" data-act="delf" data-i="${i}" aria-label="Eyða sögu">×</button></li>`).join('')}</ul>
-  <form id="ff" class="row"><input id="fin" placeholder="Ég hef sungið fyrir forseta Íslands" maxlength="220"><button>Bæta við</button></form></section>`}
+  ${(MY.facts||[]).length<MAXF?`<form id="ff" class="row"><input id="fin" placeholder="Ég hef sungið fyrir forseta Íslands" maxlength="220"><button>Bæta við</button></form>`:`<p class="mute">Komið nóg: ${MAXF} sögur er hámarkið.</p>`}
+  ${G.status==='lobby'?`<div class="row bar"><button class="grn" data-act="ready" ${(MY.facts||[]).length?'':'disabled'}>Ég er búinn ✓</button><span class="mute sm">${(MY.facts||[]).length?'Þú getur alltaf bætt við seinna.':'Skráðu a.m.k. eina sögu.'}</span></div>`:''}</section>`}
 
 function vPlayer(){if(!MY||MY.facts===null)return netBar()||'<p class="mute">Tengist…</p>';const team=G.teams[uid],t=G.turn;
   if(G.status==='ended')return vEnded();
   const hello=`${netBar()}<section class="panel"><h2>Hæ, ${esc(MY.name)}!</h2><p style="margin:0">${team?`Þú ert í <b>${esc(G.names[team])}</b>${G.captains[team]===uid?' og ert fyrirliði ★':''}.`:'Stjórnandinn raðar fólki í lið.'}</p></section>`;
-  if(G.status==='lobby'||!t)return hello+factsEditor();
+  if(G.status==='lobby'&&MY.ready)return hello+`<section class="stage" style="text-align:center"><h2 style="font-size:32px">Takk, þú ert tilbúinn!</h2><p>Þú skráðir ${MY.facts.length} ${MY.facts.length===1?'sögu':'sögur'}. Nú bíðum við eftir að stjórnandinn byrji leikinn. Spjöldin birtast hér sjálfkrafa.</p><button class="ghost" style="color:var(--bg);box-shadow:inset 0 0 0 2px currentColor" data-act="unready">Breyta sögunum mínum</button></section>`;
+  if(G.status==='lobby'||!t)return hello+(G.status==='lobby'?'':`<section class="panel"><p style="margin:0"><b>Leikurinn er hafinn.</b> Bíddu eftir fyrsta spjaldinu.</p></section>`)+factsEditor();
   const opp=other(t.team),voter=team===opp&&(G.captains[opp]===uid||!G.captains[opp]);
   if(myVote&&myVote.n!==t.n)myVote=null;
   let s;
@@ -275,6 +278,7 @@ function act(a,d){switch(a){
  case 'end':{G.status='ended';saveG();break}
  case 'sc':{G.scores[d.t]=Math.max(0,G.scores[d.t]+(+d.d));saveG();break}
  case 'vote':{const t=G.turn;myVote={uid,n:t.n,guess:d.g};render();if(conn&&conn.open)conn.send({t:'vote',n:t.n,guess:d.g});else toast('Ekki tengdur, reyndu aftur eftir smá');break}
+ case 'ready':case 'unready':{MY.ready=a==='ready';render();if(conn&&conn.open)conn.send({t:'ready',ready:MY.ready});break}
  case 'delf':{MY.facts.splice(+d.i,1);sendFacts();break}
  }}
 function nextCard(){const ids=Object.keys(P).filter(id=>G.teams[id]),want=G.n%2===0?'A':'B';
@@ -290,7 +294,7 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-act]'
 app.addEventListener('change',e=>{const el=e.target,k=el.dataset.in;if(!k||view!=='host')return;const lines=el.value.split('\n').map(s=>s.trim()).filter(Boolean);
   if(k==='lies')G.lies[el.dataset.id]=lines;else if(k==='facts'&&P[el.dataset.id])P[el.dataset.id].facts=lines;else if(k==='tname')G.names[el.dataset.t]=el.value.trim()||('Lið '+el.dataset.t);else if(k==='secs')G.secs=+el.value;saveG()});
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  if(f.id==='ff'){const i=document.getElementById('fin'),v=i.value.trim();if(!v)return;MY.facts.push(v);i.value='';i.blur();sendFacts();setTimeout(()=>{const n=document.getElementById('fin');n&&n.focus()},50)}
+  if(f.id==='ff'){const i=document.getElementById('fin'),v=i.value.trim();if(!v||MY.facts.length>=MAXF)return;MY.facts.push(v);i.value='';i.blur();sendFacts();setTimeout(()=>{const n=document.getElementById('fin');n&&n.focus()},50)}
   if(f.id==='pf'){const i=document.getElementById('pin'),v=i.value.trim();if(!v)return;const id='p'+Date.now();const T=members('A').length<=members('B').length?'A':'B';
     P[id]={uid:id,name:v,facts:[]};G.teams[id]=T;if(!G.captains[T])G.captains[T]=id;i.value='';i.blur();saveG()}});
 const hide=()=>document.querySelectorAll('.hold.shown').forEach(b=>{b.classList.remove('shown','ht','hf');b.textContent=b.dataset.label});
