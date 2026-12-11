@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myndi ég ljúga?</title>
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kátur sjónvarpsspurningaþáttur heima í stofu
+   IDEA: spjöldin úr þættinum, stimpluð SATT eða LYGI
+   PICTURE: stóra spjaldið sem lesið er upp, leyndarmálið undir þumlinum
+   COLOUR and TYPE: blekblátt svið, rjómaspjöld, tómatrautt og grænt; Archivo
+   LAYOUT: einn dálkur í síma, stjórnborð í tveimur dálkum á tölvu */
+:root{color-scheme:light dark;--bg:light-dark(#f3ede2,#0f1a2e);--ink:light-dark(#14213d,#f3ede2);--card:light-dark(#fffdf8,#1a2944);--mute:light-dark(#5b6478,#9aa6bd);--line:light-dark(#ddd3c2,#2c3d5e);--red:#e4572e;--grn:#1f8f63;--gold:#f2b134}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .4em;text-wrap:balance}h2{font-size:24px}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{min-height:44px;border:0;border-radius:12px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}button.red{background:var(--red);color:#fff}button.grn{background:var(--grn);color:#fff}
+button:disabled{opacity:.4;cursor:default}.sm{font-size:14px}button.sm{min-height:38px;padding:0 12px}.mute{color:var(--mute)}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;margin:8px 0;font-weight:600}label input,label textarea,label select{margin-top:4px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px);background:var(--ink);color:var(--bg);flex-wrap:wrap}
+.top b{font-weight:900;font-size:20px;letter-spacing:-.01em}.top b i{font-style:normal;color:var(--red)}
+#chip{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}#chip button{background:var(--bg);color:var(--ink);min-height:36px}
+main{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 80px}
+</style>
+<header class="top"><b>Myndi ég <i>ljúga</i>?</b><span id="chip"></span></header>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,7vw,72px)}.hero p{font-size:18px;max-width:34em}
+.art{position:relative;height:260px}
+.art .c{position:absolute;left:50%;top:50%;width:200px;height:250px;margin:-125px 0 0 -100px;background:var(--card);border-radius:16px;box-shadow:0 14px 30px rgb(0 0 0/.18);padding:22px;font-weight:800;font-size:19px;line-height:1.2}
+.art .c1{transform:rotate(-11deg) translateX(-62px)}.art .c2{transform:rotate(8deg) translateX(62px)}
+.stamp{display:inline-block;border:4px solid currentColor;border-radius:8px;padding:2px 12px;font-weight:900;letter-spacing:.04em;transform:rotate(-8deg)}
+.art .stamp{position:absolute;bottom:22px;right:18px;font-size:24px}.t{color:var(--grn)}.f{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.panel{background:var(--card);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 1px 0 var(--line)}
+.grid2 .panel{margin:0}.grid2.tight{gap:6px 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row input{flex:1 1 200px;width:auto}
+.bar{margin:20px 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.art{height:220px}.art .c{width:160px;height:200px;margin:-100px 0 0 -80px;font-size:16px}}
+</style>
+<main id="app">
+<section class="hero"><div><h1>Myndi ég ljúga?</h1><p>Partíleikur í anda „Would I Lie to You?“. Hleð…</p></div></section>
+</main>
+<style>
+.codebig{font-size:clamp(56px,12vw,120px);font-weight:900;letter-spacing:.12em;line-height:1;color:var(--red)}
+.prow{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border-left:6px solid var(--line)}
+.prow.A{border-color:var(--red)}.prow.B{border-color:var(--grn)}
+.phead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:6px}.phead b{font-size:19px}
+.seg{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}.seg button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);min-height:38px;padding:0 12px}
+.seg button.on{background:var(--ink);color:var(--bg);box-shadow:none}.seg button.cap.on{background:var(--gold);color:#14213d}
+details summary{cursor:pointer;padding:6px 0}ul{padding-left:20px;margin:6px 0}
+.facts{list-style:none;padding:0}.facts li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.facts li span{flex:1}
+.facts .x{min-height:36px;padding:0 12px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.sc{border-radius:16px;padding:14px 16px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px}
+.sc.A{background:var(--red)}.sc.B{background:var(--grn)}.sc span{font-weight:800;font-size:17px}.sc b{font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1;grid-row:span 2}
+.sc small{opacity:.9;font-size:13px}.adj{display:flex;gap:6px;grid-column:1/-1}.adj button{color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.5)}
+.stage{background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(18px,3vw,34px);margin-bottom:18px}
+.who{font-weight:800;margin:0 0 12px;opacity:.85}
+.bigcard{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 12px 0 rgb(0 0 0/.15);position:relative}
+.bigcard p{margin:0;font-size:clamp(22px,3.6vw,38px);font-weight:800;line-height:1.2;text-wrap:balance}
+.screen .bigcard p{font-size:clamp(28px,5vw,64px)}
+.hold{width:100%;margin-top:14px;min-height:64px;background:var(--gold);color:#14213d;font-size:18px;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold.shown{background:var(--card)}.hold.shown.ht{color:var(--grn)}.hold.shown.hf{color:var(--red)}
+.timer{margin-top:16px;display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}
+.timer .tb{flex:1;height:10px;border-radius:9px;background:rgb(255 255 255/.18);overflow:hidden}.timer .tb i{display:block;height:100%;background:var(--gold);transition:width .5s linear}
+.timer.low .tb i{background:var(--red)}
+.vote{margin-top:18px}.vote p{margin:0 0 8px}.vote button{flex:1 1 120px;min-height:56px;font-size:20px}.vote button.sel{outline:4px solid var(--gold);outline-offset:2px}
+.reveal{margin-top:18px;text-align:center}.reveal .stamp{font-size:clamp(44px,9vw,96px);background:var(--card);animation:pop .4s ease-out}
+.reveal p{font-size:19px;font-weight:600;margin:14px 0 0}
+@keyframes pop{from{transform:rotate(-8deg) scale(2);opacity:0}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:90vw}
+.lobbyteams{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lobbyteams div{background:var(--card);border-radius:14px;padding:14px}
+</style>
+<style>
+.qrbox{display:flex;gap:20px;align-items:center;flex-wrap:wrap}#qr{background:#fff;padding:10px;border-radius:12px;line-height:0}#qr svg{width:180px;height:180px;display:block}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute)}.dot.on{background:var(--grn)}
+.net{font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--gold);color:#14213d;margin-bottom:14px}
+</style>
+<script src="peerjs.min.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const app=document.getElementById('app'),chip=document.getElementById('chip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem('mel_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('mel_'+k,JSON.stringify(v))}catch(e){}}};
+const TEAMS=['A','B'],SECS={60:'1 mín',90:'1,5 mín',120:'2 mín',150:'2,5 mín',180:'3 mín',240:'4 mín'},PFX='myndiegljuga-v1-';
+const copy=o=>JSON.parse(JSON.stringify(o));
+const LIES=['Ég var einu sinni aukaleikari í erlendri bíómynd sem var tekin upp á Íslandi.','Ég hef verið bitinn af lunda.','Ég var rekinn úr skólakórnum fyrir að syngja of hátt.','Ég kann að prjóna með fótunum.','Ég sofnaði einu sinni í mátunarklefa og vaknaði eftir lokun.','Ég borðaði einu sinni 40 pönnukökur í einni setu.','Ég hitti frægan tónlistarmann í lyftu og hann hrósaði skónum mínum.','Ég átti einu sinni hænu sem hét Vigdís.','Ég hef aldrei á ævinni smakkað kók.','Ég vann eitt sumar sem jólasveinn í Ástralíu.','Ég get farið með stafrófið aftur á bak á fimm sekúndum.','Ég festist einu sinni í skíðalyftu í tvo klukkutíma.','Ég tapaði spurningakeppni á síðustu spurningunni og hef ekki jafnað mig.','Ég hef keyrt hringveginn á traktor.','Ég lék einu sinni í auglýsingu fyrir skyr.','Ég á lykil að lítilli kirkju úti á landi.','Ég datt í Tjörnina í Reykjavík í janúar.','Ég safnaði hárinu mínu í tíu ár og gaf það.','Ég sofnaði á tónleikum í Hörpu og hraut.','Ég fékk einu sinni svarbréf frá Hvíta húsinu.','Ég kenndi hundinum mínum að opna ísskápinn.','Ég lærði að dansa tangó til að heilla tengdafjölskylduna.','Ég hef unnið í happdrætti tvisvar sama árið.','Ég var einu sinni fastur í lyftu með heilli lúðrasveit.','Ég hef synt yfir Hvalfjörð.','Ég á sérsmíðaðan búning sem ég hef aldrei notað.','Ég hef borðað hákarl í morgunmat á hverjum þorradegi í tíu ár.','Ég tók óvart rangan bát og endaði í Vestmannaeyjum.'];
+let uid=LS.get('uid');if(!uid){uid='u'+Math.random().toString(36).slice(2,10);LS.set('uid',uid)}
+let peer=null,conns=[],conn=null,rt=null,net='',fresh=false,tries=0;
+let detOpen=false,view='home',code=null,G=null,P={},V={},MY=null,local=false,dirty=false,err='',myVote=null;
+const urlCode=(new URLSearchParams(location.search).get('k')||'').toUpperCase().slice(0,4);
+
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function newGame(){return{status:'lobby',names:{A:'Lið A',B:'Lið B'},teams:{},captains:{A:'',B:''},lies:{},used:[],turns:{},scores:{A:0,B:0},turn:null,n:0,secs:150}}
+const nm=id=>(P[id]&&P[id].name)||'Leikmaður';
+const other=T=>T==='A'?'B':'A';
+const members=T=>Object.keys(P).filter(id=>G.teams[id]===T);
+const online=id=>local||conns.some(e=>e.uid===id&&e.cn.open);
+const joinUrl=()=>location.origin+location.pathname+'?k='+code;
+
+/* ---------- host: state + broadcast ---------- */
+let bt=null;
+function saveG(){render();if(view!=='host')return;LS.set(local?'local':'hostgame',{code,G,P,V});if(!local){clearTimeout(bt);bt=setTimeout(broadcast,60)}}
+function viewFor(id){const g=copy(G);delete g.lies;delete g.used;if(g.turn&&g.turn.phase!=='reveal'&&g.turn.reader!==id)g.turn.truth=null;return g}
+function broadcast(){const names={};Object.keys(P).forEach(id=>names[id]={name:P[id].name,on:online(id)});
+  conns.forEach(e=>{if(!e.cn.open)return;try{e.cn.send({t:'state',G:viewFor(e.uid),P:names,mine:e.role==='player'&&P[e.uid]?P[e.uid].facts:null,vote:V[e.uid]||null})}catch(x){}})}
+function onHostMsg(cn,m){if(!m||typeof m!=='object')return;
+  if(m.t==='hello'){const id=String(m.uid||'').slice(0,20);if(!id)return;conns=conns.filter(e=>e.cn!==cn);conns.push({cn,uid:id,role:m.role==='screen'?'screen':'player'});
+    if(m.role!=='screen'){const n=String(m.name||'').trim().slice(0,24)||'Leikmaður';P[id]=P[id]||{uid:id,name:n,facts:[]};P[id].name=n}saveG();broadcast();return}
+  const e=conns.find(x=>x.cn===cn);if(!e||e.role!=='player'||!P[e.uid])return;
+  if(m.t==='facts'&&Array.isArray(m.facts)){P[e.uid].facts=m.facts.filter(f=>typeof f==='string').map(f=>f.trim().slice(0,220)).filter(Boolean).slice(0,12);saveG()}
+  if(m.t==='vote'&&(m.guess==='satt'||m.guess==='lygi')){V[e.uid]={uid:e.uid,n:+m.n,guess:m.guess};saveG()}}
+function startHost(c){if(!window.Peer){err='Tengisafnið hlóðst ekki. Athugaðu nettenginguna og endurhlaðaðu.';render();return}
+  code=c;view='host';local=false;net='Opna leikinn…';render();
+  peer=new Peer(PFX+c);
+  peer.on('open',()=>{net='';tries=0;LS.set('last',{code,role:'host'});render()});
+  peer.on('connection',cn=>{cn.on('data',m=>onHostMsg(cn,m));cn.on('close',()=>{conns=conns.filter(e=>e.cn!==cn);saveG()});cn.on('error',()=>{})});
+  peer.on('disconnected',()=>{if(view!=='host')return;net='Samband við tengiþjón rofnaði, reyni aftur…';render();setTimeout(()=>{try{peer&&!peer.destroyed&&peer.reconnect()}catch(x){}},2500)});
+  peer.on('error',e=>{if(view!=='host')return;
+    if(e.type==='unavailable-id'){try{peer.destroy()}catch(x){}
+      if(fresh&&!Object.keys(P).length){startHost(mkCode());return}
+      if(++tries<15){net='Bíð eftir að fá kóðann '+c+' aftur (getur tekið allt að mínútu)…';render();setTimeout(()=>{if(view==='host')startHost(c)},5000)}else{net='Náði ekki kóðanum aftur. Stofnaðu nýjan leik.';render()}return}
+    if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){net='Næ ekki sambandi við tengiþjóninn. Reyni aftur…';render();setTimeout(()=>{try{peer.reconnect()}catch(x){}},4000)}})}
+
+/* ---------- client ---------- */
+function startClient(c,role,name){if(!window.Peer){toast('Tengisafnið hlóðst ekki. Endurhlaðaðu síðuna.');return}
+  code=c;view=role;local=false;G=null;P={};err='';myVote=null;MY=role==='player'?{name,facts:null}:null;net='Tengist…';render();
+  peer=new Peer();
+  peer.on('open',connect);
+  peer.on('disconnected',()=>setTimeout(()=>{try{peer&&!peer.destroyed&&peer.reconnect()}catch(x){}},2500));
+  peer.on('error',e=>{if(view==='home')return;if(e.type==='peer-unavailable'){net='Finn ekki leikinn '+c+'. Er stjórnandinn með leikinn opinn? Reyni aftur…';render();retry()}
+    else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){net='Næ ekki sambandi, reyni aftur…';render();retry()}})}
+function retry(){clearTimeout(rt);rt=setTimeout(()=>{if(view==='home'||!peer)return;if(peer.disconnected){try{peer.reconnect()}catch(x){}}else connect()},3500)}
+function connect(){if(view==='home')return;try{conn&&conn.close()}catch(x){}
+  const c=peer.connect(PFX+code,{reliable:true});conn=c;
+  c.on('open',()=>{net='';c.send({t:'hello',uid,name:MY?MY.name:'',role:view});if(MY&&MY.facts)c.send({t:'facts',facts:MY.facts});LS.set('last',{code,role:view});render()});
+  c.on('data',m=>{if(!m||m.t!=='state')return;G=m.G;P=m.P||{};if(MY&&MY.facts===null)MY.facts=Array.isArray(m.mine)?m.mine:[];if(m.vote)myVote=m.vote;net='';render()});
+  c.on('close',()=>{if(conn!==c||view==='home')return;net='Samband rofnaði, tengist aftur…';render();retry()});c.on('error',()=>{})}
+function sendFacts(){render();if(conn&&conn.open)conn.send({t:'facts',facts:MY.facts})}
+function stopNet(){clearTimeout(rt);try{conn&&conn.close()}catch(x){}try{peer&&peer.destroy()}catch(x){}peer=null;conn=null;conns=[];net=''}
+
+function deck(id){const p=P[id]||{},u=G.used||[],a=[];
+  (p.facts||[]).forEach((f,i)=>{const k=id+'|t'+i;if(f.trim()&&!u.includes(k))a.push({k,text:f,truth:true})});
+  ((G.lies||{})[id]||[]).forEach((f,i)=>{const k=id+'|l'+i;if(f.trim()&&!u.includes(k))a.push({k,text:f,truth:false})});return a}
+function capVote(t){if(!t)return null;const opp=other(t.team),cap=G.captains[opp];
+  const vs=Object.values(V).filter(v=>v.n===t.n&&G.teams[v.uid]===opp);const c=vs.find(v=>v.uid===cap)||vs[0];return c?c.guess:null}
+
+/* ---------- views ---------- */
+function cardArt(){return `<div class="art" aria-hidden="true"><div class="c c1">Ég hef einu sinni villst í IKEA í fjóra tíma.<span class="stamp f">LYGI</span></div><div class="c c2">Ég á afmæli sama dag og amma mín og langamma.<span class="stamp t">SATT</span></div></div>`}
+function vHome(){const last=LS.get('last'),hg=LS.get('hostgame');
+  return `<section class="hero"><div><h1>Myndi ég ljúga?</h1><p>Partíleikur í anda „Would I Lie to You?“. Stjórnandinn stofnar leik í tölvunni, keppendur skanna QR-kóða í símanum og lesa upp spjöld. Bara sá sem les veit hvort sagan er sönn, og ef hún er lygi þarf hann að skálda sig út úr henni.</p></div>${cardArt()}</section>
+  <section class="grid2" style="margin-bottom:18px">
+   <div class="panel"><h2>Stjórnandi</h2><p class="mute">Stofnaðu leik í tölvunni. Hafðu hana opna allan leikinn, því hún heldur utan um allt.</p><div class="row"><button data-act="create">Stofna leik</button>${hg&&hg.G&&hg.G.status!=='ended'?`<button class="ghost" data-act="resumehost">Halda áfram með ${esc(hg.code)}</button>`:''}</div></div>
+   <div class="panel"><h2>Keppandi eða skjár</h2><label>Kóði<input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(urlCode||(last&&last.role!=='host'?last.code:''))}"></label><label>Nafnið þitt<input id="jname" maxlength="24" value="${esc(LS.get('name')||'')}"></label>
+    <div class="row"><button data-act="join">Taka þátt</button><button class="ghost" data-act="screen">Sjónvarpsskjár</button></div></div>
+  </section>
+  <section class="panel"><h2>Allir við eitt tæki</h2><p class="mute">Engir símar: tölvan sér um allt og fartölvan eða spjaldtölvan gengur á milli. Lesandinn heldur inni hnappi til að sjá leyndarmálið.</p><button class="ghost" data-act="local">Spila á einu tæki</button></section>`}
+function scoreboard(edit){return `<div class="scores">${TEAMS.map(T=>`<div class="sc ${T}"><span>${esc(G.names[T])}</span><b>${G.scores[T]}</b><small>${members(T).map(id=>esc(nm(id))+(G.captains[T]===id?' ★':'')).join(', ')||'Engir leikmenn'}</small>${edit?`<span class="adj"><button class="ghost sm" data-act="sc" data-t="${T}" data-d="-1" aria-label="Draga stig frá">−1</button><button class="ghost sm" data-act="sc" data-t="${T}" data-d="1" aria-label="Bæta við stigi">+1</button></span>`:''}</div>`).join('')}</div>`}
+const bigCard=t=>`<div class="bigcard"><p>${esc(t.text)}</p></div>`;
+const holdBtn=(t,label)=>`<button class="hold" data-hold="${t.truth?1:0}">${label}</button>`;
+function timerEl(t){if(t.phase==='reveal')return '';const v=t.phase==='verdict';return `<div class="timer" data-s="${v?t.vstart:t.start}" data-d="${v?30:G.secs}"><span>${v?'Dómur':'Spurningar'}</span><span class="tv">–</span><span class="tb"><i></i></span></div>`}
+function revealBox(t){const opp=other(t.team);return `<div class="reveal"><span class="stamp ${t.truth?'t':'f'}">${t.truth?'SATT':'LYGI'}</span><p>${esc(G.names[opp])} sagði ${t.guess==='satt'?'satt':'lygi'}: ${t.correct?`rétt! Stig til ${esc(G.names[opp])}.`:`gabbaðir! Stig til ${esc(G.names[t.team])}.`}</p></div>`}
+function guessLine(t){return t.guess&&t.phase!=='reveal'?`<p class="who" style="margin-top:14px">${esc(G.names[other(t.team)])} segir: ${t.guess==='satt'?'SATT':'LYGI'}</p>`:''}
+const netBar=()=>net?`<div class="net">${esc(net)}</div>`:'';
+
+function vHostLobby(){const ids=Object.keys(P);let cards=0;ids.forEach(id=>{if(G.teams[id])cards+=deck(id).length});
+  const ok=members('A').length&&members('B').length&&cards;
+  const rows=ids.map(id=>{const p=P[id],t=G.teams[id]||'',lies=(G.lies[id]||[]),eid=esc(id);
+   return `<div class="prow ${t}"><div class="phead">${local?'':`<span class="dot ${online(id)?'on':''}" title="${online(id)?'Tengdur':'Ekki tengdur'}"></span>`}<b>${esc(p.name)}</b><span class="mute sm">${(p.facts||[]).length} sannar · ${lies.length} lygar</span>
+    <div class="seg">${TEAMS.map(T=>`<button class="${t===T?'on':''}" data-act="team" data-id="${eid}" data-t="${T}">${esc(G.names[T])}</button>`).join('')}<button class="${t&&G.captains[t]===id?'on cap':''}" data-act="cap" data-id="${eid}" ${t?'':'disabled'} aria-label="Gera að fyrirliða">★ Fyrirliði</button></div></div>
+    ${local?`<label class="sm">Sannar sögur, ein á línu<textarea data-in="facts" data-id="${eid}" rows="3">${esc((p.facts||[]).join('\n'))}</textarea></label>`
+     :`<details><summary class="sm">Sannar sögur sem ${esc(p.name)} skráði</summary><ul class="sm">${(p.facts||[]).map(f=>`<li>${esc(f)}</li>`).join('')||'<li class="mute">Engar enn</li>'}</ul></details>`}
+    <label class="sm">Lygar, ein á línu<textarea data-in="lies" data-id="${eid}" rows="3" placeholder="Ég vann einu sinni pylsuátkeppni á Akureyri.">${esc(lies.join('\n'))}</textarea></label>
+    <div class="row"><button class="ghost sm" data-act="banklie" data-id="${eid}">+ Lygi úr bankanum</button><button class="ghost sm" data-act="delp" data-id="${eid}">Fjarlægja</button></div></div>`}).join('');
+  return `${netBar()}<section class="panel">${local?`<h2>Leikmenn</h2><p class="mute">Bættu við leikmönnum og skráðu sannar sögur og lygar. Haltu skjánum frá keppendum á meðan.</p><form id="pf" class="row"><input id="pin" placeholder="Nafn leikmanns" maxlength="24"><button>Bæta við</button></form>`
+   :`<div class="qrbox"><div id="qr"></div><div><p class="mute" style="margin:0">Kóði leiksins</p><div class="codebig">${esc(code)}</div><p>Keppendur skanna QR-kóðann eða opna <b>${esc(location.host+location.pathname)}</b> og slá inn kóðann. Þar skrá þeir sannar sögur um sig. Opnaðu síðuna líka á sjónvarpinu og veldu <b>Sjónvarpsskjár</b>.</p></div></div>`}</section>
+  <section class="panel"><div class="grid2 tight"><label>Nafn liðs A<input data-in="tname" data-t="A" value="${esc(G.names.A)}" maxlength="20"></label><label>Nafn liðs B<input data-in="tname" data-t="B" value="${esc(G.names.B)}" maxlength="20"></label>
+   <label>Tími til spurninga<select data-in="secs">${Object.keys(SECS).map(s=>`<option value="${s}" ${G.secs==s?'selected':''}>${SECS[s]}</option>`).join('')}</select></label></div></section>
+  <h2>Leikmenn (${ids.length})</h2>${rows||'<p class="mute">Enginn tengdur enn.</p>'}
+  <div class="row bar"><button data-act="start" ${ok?'':'disabled'}>Byrja leikinn</button><span class="mute sm">${cards} spjöld tilbúin. Hvort lið þarf a.m.k. einn leikmann.</span><button class="ghost sm" data-act="${local?'newlocal':'newhost'}">Hreinsa allt</button></div>`}
+
+function vHostPlay(){const t=G.turn,cv=capVote(t);
+  return `${netBar()}${scoreboard(true)}${t?`<section class="stage"><p class="who">${esc(nm(t.reader))} les upp · ${esc(G.names[t.team])}${local||online(t.reader)?'':' (ekki tengdur!)'}</p>${bigCard(t)}
+   ${t.phase!=='reveal'?holdBtn(t,local?'Lesandi: haltu inni til að sjá leyndarmálið':'Haltu inni til að sjá svarið'):''}${timerEl(t)}
+   ${t.phase==='reveal'?revealBox(t):`<div class="vote"><p><b>${esc(G.names[other(t.team)])}</b> segir${cv?` <span style="opacity:.75">(fyrirliði valdi ${cv==='satt'?'SATT':'LYGI'} í símanum)</span>`:''}:</p>
+    <div class="row"><button class="grn ${t.guess==='satt'?'sel':''}" data-act="guess" data-g="satt">Satt</button><button class="red ${t.guess==='lygi'?'sel':''}" data-act="guess" data-g="lygi">Lygi</button></div></div>`}</section>`
+   :`<section class="panel"><h2>Allt tilbúið</h2><p>Ýttu á <b>Næsta spjald</b>. Spjaldið birtist í síma lesandans og á skjánum, og bara lesandinn sér hvort það er satt.</p></section>`}
+  <div class="row bar">${t&&t.phase==='reading'?'<button class="ghost" data-act="tover">Tími búinn, dómur</button>':''}
+   ${t&&t.phase!=='reveal'?`<button data-act="reveal" ${(t.guess||cv)?'':'disabled'}>Afhjúpa</button>`:'<button data-act="next">Næsta spjald</button>'}
+   <button class="ghost" data-act="end">Ljúka leik</button></div>`}
+
+function vEnded(){const a=G.scores.A,b=G.scores.B,w=a===b?'Jafntefli!':`${esc(G.names[a>b?'A':'B'])} vinnur!`;
+  return `<section class="stage" style="text-align:center"><h1 style="font-size:clamp(40px,8vw,80px)">${w}</h1><p class="who">Leik lokið eftir ${G.n} spjöld</p></section>${scoreboard(false)}
+  ${view==='host'?`<div class="row bar"><button data-act="${local?'newlocal':'newhost'}">Nýr leikur</button></div>`:''}`}
+
+function factsEditor(){return `<section class="panel"><h2>Sannar sögur um þig</h2><p class="mute">Skrifaðu 4–6 sannar en ótrúlegar staðreyndir í fyrstu persónu. Bara stjórnandinn sér þær. Hinir heyra þær fyrst þegar spjaldið kemur upp, og stundum færðu lygi sem þú þarft að verja.</p>
+  <ul class="facts">${(MY.facts||[]).map((f,i)=>`<li><span>${esc(f)}</span><button class="ghost x" data-act="delf" data-i="${i}" aria-label="Eyða sögu">×</button></li>`).join('')}</ul>
+  <form id="ff" class="row"><input id="fin" placeholder="Ég hef sungið fyrir forseta Íslands" maxlength="220"><button>Bæta við</button></form></section>`}
+
+function vPlayer(){if(!MY||MY.facts===null)return netBar()||'<p class="mute">Tengist…</p>';const team=G.teams[uid],t=G.turn;
+  if(G.status==='ended')return vEnded();
+  const hello=`${netBar()}<section class="panel"><h2>Hæ, ${esc(MY.name)}!</h2><p style="margin:0">${team?`Þú ert í <b>${esc(G.names[team])}</b>${G.captains[team]===uid?' og ert fyrirliði ★':''}.`:'Stjórnandinn raðar fólki í lið.'}</p></section>`;
+  if(G.status==='lobby'||!t)return hello+factsEditor();
+  const opp=other(t.team),voter=team===opp&&(G.captains[opp]===uid||!G.captains[opp]);
+  if(myVote&&myVote.n!==t.n)myVote=null;
+  let s;
+  if(t.reader===uid&&t.phase!=='reveal')s=`<section class="stage"><p class="who">Þú lest upphátt!</p>${bigCard(t)}${holdBtn(t,'Haltu inni til að sjá hvort þetta er satt')}<p style="opacity:.8">Ekki leyfa hinum að sjá skjáinn. Ef þetta er lygi skaltu skálda smáatriði og verja söguna.</p>${timerEl(t)}</section>`;
+  else s=`<section class="stage"><p class="who">${esc(nm(t.reader))} les upp · ${esc(G.names[t.team])}</p>${bigCard(t)}${timerEl(t)}
+   ${t.phase==='reveal'?revealBox(t):voter?`<div class="vote"><p>${G.captains[opp]===uid?'Þú ert fyrirliði. Hvert er svarið?':'Hvert er svar liðsins?'}</p><div class="row"><button class="grn ${myVote&&myVote.guess==='satt'?'sel':''}" data-act="vote" data-g="satt">Satt</button><button class="red ${myVote&&myVote.guess==='lygi'?'sel':''}" data-act="vote" data-g="lygi">Lygi</button></div></div>`:guessLine(t)}</section>`;
+  return netBar()+s+scoreboard(false)+`<details class="panel" id="mydet" ${detOpen?'open':''}><summary><b>Sögurnar mínar</b></summary>${factsEditor()}</details>`}
+
+function vScreen(){if(G.status==='ended')return vEnded();const t=G.turn;
+  if(G.status==='lobby'||!t)return `${netBar()}<section class="stage" style="text-align:center"><p class="who">Skannaðu eða sláðu inn kóðann</p><div class="qrbox" style="justify-content:center"><div id="qr"></div><div class="codebig" style="color:var(--gold)">${esc(code)}</div></div><p>${esc(location.host+location.pathname)} · veldu <b>Taka þátt</b></p></section>
+   <div class="lobbyteams">${TEAMS.map(T=>`<div><h2>${esc(G.names[T])}</h2>${members(T).map(id=>`<p style="margin:4px 0">${esc(nm(id))}${G.captains[T]===id?' ★':''}</p>`).join('')||'<p class="mute">…</p>'}</div>`).join('')}</div>
+   <p class="mute">Tengd: ${Object.keys(P).map(id=>esc(nm(id))).join(', ')||'enginn enn'}</p>`;
+  return `${netBar()}<div class="screen"><section class="stage"><p class="who">${esc(nm(t.reader))} les upp · ${esc(G.names[t.team])}</p>${bigCard(t)}${timerEl(t)}${t.phase==='reveal'?revealBox(t):guessLine(t)}</section></div>${scoreboard(false)}`}
+
+function render(){const a=document.activeElement;let keep=null;
+  if(a&&app.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)){keep={sel:a.id?'#'+a.id:`[data-in="${a.dataset.in}"]${a.dataset.id?`[data-id="${CSS.escape(a.dataset.id)}"]`:''}${a.dataset.t?`[data-t="${a.dataset.t}"]`:''}`,v:a.value,s:a.selectionStart,e:a.selectionEnd}}
+  if(a&&a.tagName==='SELECT'&&app.contains(a)){dirty=true;return}
+  dirty=false;draw();
+  if(keep){const n=app.querySelector(keep.sel);if(n){n.value=keep.v;n.focus();try{n.setSelectionRange(keep.s,keep.e)}catch(x){}}}}
+function draw(){
+  const n=conns.filter(e=>e.role==='player'&&e.cn.open).length;
+  chip.innerHTML=view==='home'?'':`<span>${local?'Eitt tæki':view==='host'?`Stjórnandi · ${esc(code)} · ${n} tengd`:view==='screen'?'Skjár · '+esc(code):esc(code)}</span><button data-act="leave">Hætta</button>`;
+  if(view==='home'){app.innerHTML=vHome();return}
+  if(!G){app.innerHTML=`${netBar()}<section class="panel"><p>${esc(err||'Tengist leiknum…')}</p><button class="ghost" data-act="leave">Til baka</button></section>`;return}
+  app.innerHTML=view==='host'?(G.status==='lobby'?vHostLobby():G.status==='play'?vHostPlay():vEnded()):view==='player'?vPlayer():vScreen();
+  const q=document.getElementById('qr');if(q&&window.qrcode){try{const g=qrcode(0,'M');g.addData(joinUrl());g.make();q.innerHTML=g.createSvgTag(5,2)}catch(x){}}
+  tick()}
+app.addEventListener('toggle',e=>{if(e.target.id==='mydet')detOpen=e.target.open},true);
+app.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)render()},0));
+function tick(){const now=Date.now();document.querySelectorAll('.timer').forEach(el=>{const d=+el.dataset.d,r=Math.max(0,d-(now-+el.dataset.s)/1000);
+  el.querySelector('.tv').textContent=Math.floor(r/60)+':'+String(Math.floor(r%60)).padStart(2,'0');el.querySelector('.tb i').style.width=(r/d*100)+'%';el.classList.toggle('low',r<15)})}
+setInterval(tick,500);
+function mkCode(){const L='ABDEFGHKLMNPRSTV';let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];return c}
+
+/* ---------- actions ---------- */
+function act(a,d){switch(a){
+ case 'create':{stopNet();G=newGame();P={};V={};fresh=true;tries=0;startHost(mkCode());saveG();break}
+ case 'resumehost':{const h=LS.get('hostgame');if(!h)return;stopNet();G=h.G;P=h.P||{};V=h.V||{};fresh=false;tries=0;startHost(h.code);render();break}
+ case 'join':case 'screen':{const c=(document.getElementById('jcode').value||'').trim().toUpperCase(),n=(document.getElementById('jname').value||'').trim();
+   if(c.length!==4){toast('Kóðinn er fjórir stafir');return}if(a==='join'&&!n){toast('Skrifaðu nafnið þitt');return}
+   if(n)LS.set('name',n);stopNet();startClient(c,a==='join'?'player':'screen',n);break}
+ case 'local':{stopNet();const s=LS.get('local');local=true;code=null;view='host';if(s&&s.G&&s.G.status!=='ended'){G=s.G;P=s.P||{}}else{G=newGame();P={}}V={};render();break}
+ case 'newlocal':{LS.set('local',null);G=newGame();P={};render();break}
+ case 'newhost':{LS.set('hostgame',null);stopNet();view='home';G=null;act('create');break}
+ case 'leave':{stopNet();view='home';G=null;P={};V={};MY=null;code=null;local=false;err='';if(urlCode)history.replaceState(null,'',location.pathname);render();break}
+ case 'team':{const id=d.id,T=d.t,old=G.teams[id];if(old&&G.captains[old]===id)G.captains[old]='';G.teams[id]=T;if(!G.captains[T])G.captains[T]=id;saveG();break}
+ case 'cap':{const T=G.teams[d.id];if(T)G.captains[T]=d.id;saveG();break}
+ case 'delp':{delete P[d.id];delete G.teams[d.id];TEAMS.forEach(T=>{if(G.captains[T]===d.id)G.captains[T]=''});saveG();break}
+ case 'banklie':{const all=Object.values(G.lies).flat(),pool=LIES.filter(l=>!all.includes(l));if(!pool.length){toast('Bankinn er tómur');return}
+   G.lies[d.id]=[...(G.lies[d.id]||[]),pool[Math.floor(Math.random()*pool.length)]];saveG();break}
+ case 'start':{G.status='play';G.turn=null;saveG();break}
+ case 'next':nextCard();break;
+ case 'guess':{G.turn.guess=d.g;saveG();break}
+ case 'tover':{G.turn.phase='verdict';G.turn.vstart=Date.now();saveG();break}
+ case 'reveal':{const t=G.turn;t.guess=t.guess||capVote(t);if(!t.guess)return;t.correct=(t.guess==='satt')===t.truth;
+   const opp=other(t.team);t.win=t.correct?opp:t.team;G.scores[t.win]++;t.phase='reveal';saveG();break}
+ case 'end':{G.status='ended';saveG();break}
+ case 'sc':{G.scores[d.t]=Math.max(0,G.scores[d.t]+(+d.d));saveG();break}
+ case 'vote':{const t=G.turn;myVote={uid,n:t.n,guess:d.g};render();if(conn&&conn.open)conn.send({t:'vote',n:t.n,guess:d.g});else toast('Ekki tengdur, reyndu aftur eftir smá');break}
+ case 'delf':{MY.facts.splice(+d.i,1);sendFacts();break}
+ }}
+function nextCard(){const ids=Object.keys(P).filter(id=>G.teams[id]),want=G.n%2===0?'A':'B';
+  const pick=T=>ids.filter(id=>G.teams[id]===T&&deck(id).length).map(id=>[id,(G.turns[id]||0)+Math.random()*.5]).sort((x,y)=>x[1]-y[1]).map(x=>x[0])[0];
+  const id=pick(want)||pick(other(want));
+  if(!id){toast('Spjöldin eru búin!');G.status='ended';saveG();return}
+  const dk=deck(id),tr=dk.filter(c=>c.truth),li=dk.filter(c=>!c.truth),pool=tr.length&&li.length?(Math.random()<.5?tr:li):dk,c=pool[Math.floor(Math.random()*pool.length)];
+  G.used.push(c.k);G.turns[id]=(G.turns[id]||0)+1;G.n++;
+  G.turn={n:G.n,reader:id,team:G.teams[id],text:c.text,truth:c.truth,phase:'reading',start:Date.now(),guess:'',correct:null};saveG()}
+
+/* ---------- events ---------- */
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset)});
+app.addEventListener('change',e=>{const el=e.target,k=el.dataset.in;if(!k||view!=='host')return;const lines=el.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(k==='lies')G.lies[el.dataset.id]=lines;else if(k==='facts'&&P[el.dataset.id])P[el.dataset.id].facts=lines;else if(k==='tname')G.names[el.dataset.t]=el.value.trim()||('Lið '+el.dataset.t);else if(k==='secs')G.secs=+el.value;saveG()});
+app.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='ff'){const i=document.getElementById('fin'),v=i.value.trim();if(!v)return;MY.facts.push(v);i.value='';i.blur();sendFacts();setTimeout(()=>{const n=document.getElementById('fin');n&&n.focus()},50)}
+  if(f.id==='pf'){const i=document.getElementById('pin'),v=i.value.trim();if(!v)return;const id='p'+Date.now();const T=members('A').length<=members('B').length?'A':'B';
+    P[id]={uid:id,name:v,facts:[]};G.teams[id]=T;if(!G.captains[T])G.captains[T]=id;i.value='';i.blur();saveG()}});
+const hide=()=>document.querySelectorAll('.hold.shown').forEach(b=>{b.classList.remove('shown','ht','hf');b.textContent=b.dataset.label});
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;e.preventDefault();b.dataset.label=b.dataset.label||b.textContent;const t=b.dataset.hold==='1';
+  b.classList.add('shown',t?'ht':'hf');b.textContent=t?'SATT: segðu satt og rétt frá':'LYGI: nú þarftu að skálda!'});
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,hide,true));
+app.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+window.addEventListener('beforeunload',e=>{if(view==='host'&&!local&&G&&G.status==='play'){e.preventDefault();e.returnValue=''}});
+
+render();
+if(urlCode){const n=document.getElementById('jname');n&&n.focus()}
+}
+</script>
+</body>
+</html>
